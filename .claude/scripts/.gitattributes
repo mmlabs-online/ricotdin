@@ -1,0 +1,2 @@
+# Kit scripts run with bash on Windows (Git Bash), WSL and macOS: keep LF line endings in every checkout.
+*.sh text eol=lf
