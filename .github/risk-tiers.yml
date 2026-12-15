@@ -1,0 +1,38 @@
+# PR risk tiers for Ricotdin (spaceM CLAUDE.md §7). Written by /apply-kit; Ming reviews every change.
+# Precedence: high > low > default. Globs use gitignore syntax.
+# High = money calculations, secrets handling, production deploy config, mail sending, DB migrations.
+# Keep `high:` in sync with "High paths" in .claude/loop.config.md (that list drives the plan-approval gate).
+version: 1
+default: medium
+high:
+  # This file sets the merge rules for every later PR
+  - ".github/risk-tiers.yml"
+  # Release and deploy pipeline
+  - ".github/workflows/release*"
+  - ".github/workflows/deploy*"
+  - "**/Dockerfile*"
+  - ".github/workflows/github-release.yml"
+  - ".github/workflows/secrets-scan.yml"
+  - ".github/scripts/release_log.py"
+  - "app/api/deploy/**"
+  - "app/web/deploy/**"
+  # DB migrations
+  - "app/api/migrations/**"
+  - "app/api/alembic.ini"
+  # Auth, DB roles / RLS context, secrets handling
+  - "app/api/app/auth/**"
+  - "app/api/app/db/**"
+  - "app/api/app/services/crypto.py"
+  - "app/api/app/services/keys/**"
+  - "app/api/app/core/settings.py"
+# Agent rules (CLAUDE.md, .claude/**) stay medium on purpose: never auto-merged without Ming's "cho merge".
+low:
+  - "docs/**"
+  - "work/**"
+  - "ai-instruction/*.md"
+  - "ai-instruction/features/**"
+  # ai-instruction/ai-gen/ is the runtime pipeline prompt: stays medium
+  - "app/api/tests/**"
+  - "app/web/e2e/**"
+  - "app/web/src/**/*.test.ts"
+  - "app/web/src/**/*.test.tsx"
